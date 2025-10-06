@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+    <style>
+        table {
+            width: 500px;
+            height: 300px;
+        }
+
+        th {
+            background-color: orange;
+            color: white;
+        }
+
+        input {
+            width: 200px;
+            height: 26px;
+            border-radius: 15px;
+        }
+
+        button {
+            width: 100px;
+            height: 30px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 20px;
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <h1 style="text-align: center;">Edit Task</h1>
+        <table border="1" align="center" cellspacing="0" cellpadiing="0">
+            <tr>
+                <th>
+                    <label for="title"><b>Title</b></label><br><br>
+                    <input type="text" name="title" value="{{ task.title }}"><br>
+                </th>
+            </tr>
+            <tr>
+                <th>
+                    <label for="desc"><b>Description</b></label><br><br>
+                    <input type="text" name="desc" value="{{ task.description }}"><br>
+                </th>
+            </tr>
+            <tr>
+                <th>
+                    <label for="deadline"><b>Deadline</b></label><br><br>
+                    <input type="date" name="deadline" value="{{ task.deadline }}"><br>
+                </th>
+            </tr>
+            <tr>
+                <th>
+                    <label for="is_completed">Is_completed</label>
+                    <input type="checkbox" value="{{ i.is_completed }}" style="width: 15px;" name="is_completed"><br>
+                </th>
+            </tr>
+        </table>
+        <button type="submit">Save</button>
+    </form>
+    
+</body>
+</html>
